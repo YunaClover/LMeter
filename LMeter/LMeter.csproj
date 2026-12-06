@@ -19,6 +19,16 @@
         <Content Include="LMeter.json" CopyToOutputDirectory="Always" />
         <Content Include="changelog.md" CopyToOutputDirectory="Always" />
         <Content Include="Media\**" CopyToOutputDirectory="PreserveNewest" />
-        <Content Include="Media\Images\icon.png" Link="images/icon.png" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+        <Content
+            Include="Media\Images\icon.png"
+            Link="images/icon.png"
+            CopyToOutputDirectory="PreserveNewest"
+            Visible="false"
+        />
+    </ItemGroup>
+
+    <!-- Localization -->
+    <ItemGroup>
+        <EmbeddedResource Include="Localization\*.json" />
     </ItemGroup>
 </Project>

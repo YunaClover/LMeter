@@ -1,27 +1,20 @@
-using System;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using LMeter.Act;
 using LMeter.Helpers;
 using Newtonsoft.Json;
+using static LMeter.Localization.Loc;
 
 namespace LMeter.Config
 {
     public class ActConfig : IConfigPage
     {
         [JsonIgnore]
-        private const string _defaultSocketAddress = "ws://127.0.0.1:10501/ws";
-
-        [JsonIgnore]
-        private DateTime? LastCombatTime { get; set; }
-
-        [JsonIgnore]
-        private DateTime? LastReconnectAttempt { get; set; }
+        private const string SOCKET_ADDRESS = "ws://127.0.0.1:10501/ws";
 
         [JsonIgnore]
         public bool Active { get; set; }
-
         public string Name => "ACT";
         public string ActSocketAddress;
         public int EncounterHistorySize = 15;
@@ -35,7 +28,7 @@ namespace LMeter.Config
 
         public ActConfig()
         {
-            this.ActSocketAddress = _defaultSocketAddress;
+            this.ActSocketAddress = SOCKET_ADDRESS;
         }
 
         public IConfigPage GetDefault() => new ActConfig();
@@ -45,12 +38,12 @@ namespace LMeter.Config
             if (ImGui.BeginChild($"##{this.Name}", new Vector2(size.X, size.Y), border))
             {
                 int currentClientType = this.ClientType;
-                ImGui.Text("ACT 客户端类型:");
+                ImGui.Text(Tr("ACT Client Type:"));
                 ImGui.RadioButton("WebSocket", ref this.ClientType, 0);
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.SetTooltip(
-                        "如果你使用的是标准独立版 ACT，请选择此项。"
+                        Tr("Use this option if you are using the standard standalone Advanced Combat Tracker program.")
                     );
                 }
 
@@ -58,7 +51,7 @@ namespace LMeter.Config
                 ImGui.RadioButton("IINACT IPC", ref this.ClientType, 1);
                 if (ImGui.IsItemHovered())
                 {
-                    ImGui.SetTooltip("如果你使用的是 IINACT Dalamud 插件，请选择此项。");
+                    ImGui.SetTooltip(Tr("Use this option if you are using the IINACT dalamud plugin."));
                 }
 
                 if (currentClientType != this.ClientType)
@@ -67,12 +60,12 @@ namespace LMeter.Config
                 }
 
                 Vector2 buttonSize = new(40, 0);
-                ImGui.Text($"ACT状态: {Singletons.Get<LogClient>().Status}");
+                ImGui.Text(Tr("ACT Status: {0}", Singletons.Get<LogClient>().Status));
                 if (this.ClientType == 0)
                 {
                     ImGui.InputTextWithHint(
-                        "ACT Websocket地址",
-                        $"Default: '{_defaultSocketAddress}'",
+                        Tr("ACT Websocket Address"),
+                        $"Default: '{SOCKET_ADDRESS}'",
                         ref this.ActSocketAddress,
                         64
                     );
@@ -82,39 +75,39 @@ namespace LMeter.Config
                     string.Empty,
                     FontAwesomeIcon.Sync,
                     () => Singletons.Get<LogClient>().Reset(),
-                    "重新连接",
+                    Tr("Reconnect"),
                     buttonSize
                 );
 
                 ImGui.SameLine();
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() - 1f);
-                ImGui.Text("重新连接 ACT");
+                ImGui.Text(Tr("Retry ACT Connection"));
 
                 ImGui.NewLine();
                 ImGui.PushItemWidth(30);
-                ImGui.InputInt("保存的战斗记录数量", ref this.EncounterHistorySize, 0, 0);
+                ImGui.InputInt(Tr("Number of Encounters to save"), ref this.EncounterHistorySize, 0, 0);
                 ImGui.PopItemWidth();
 
                 ImGui.NewLine();
-                ImGui.Checkbox("连接失败时自动重连", ref this.AutoReconnect);
+                ImGui.Checkbox(Tr("Automatically attempt to reconnect if connection fails"), ref this.AutoReconnect);
                 if (this.AutoReconnect)
                 {
                     DrawHelpers.DrawNestIndicator(1);
                     ImGui.PushItemWidth(30);
-                    ImGui.InputInt("重连间隔秒数", ref this.ReconnectDelay, 0, 0);
+                    ImGui.InputInt(Tr("Seconds between reconnect attempts"), ref this.ReconnectDelay, 0, 0);
                     ImGui.PopItemWidth();
                 }
 
                 ImGui.Checkbox("Log connection errors", ref this.LogConnectionErrors);
 
                 ImGui.NewLine();
-                ImGui.Checkbox("清除 LMeter 时同时清除 ACT", ref this.ClearAct);
-                ImGui.Checkbox("战斗结束后强制 ACT 结束战斗", ref this.AutoEnd);
+                ImGui.Checkbox(Tr("Clear ACT when clearing LMeter"), ref this.ClearAct);
+                ImGui.Checkbox(Tr("Force ACT to end encounter after combat"), ref this.AutoEnd);
                 if (ImGui.IsItemHovered())
                 {
                     ImGui.SetTooltip(
-                        "如果使用此功能，建议关闭 ACT 的命令音效。\n"
-                            + "可在 ACT 的 Options -> Sound Settings 中设置。"
+                        Tr("It is recommended to disable ACT Command Sounds if you use this feature.\n")
+                            + Tr("The option can be found in ACT under Options -> Sound Settings.")
                     );
                 }
 
@@ -122,7 +115,7 @@ namespace LMeter.Config
                 {
                     DrawHelpers.DrawNestIndicator(1);
                     ImGui.PushItemWidth(30);
-                    ImGui.InputInt("战斗结束后延迟秒数", ref this.AutoEndDelay, 0, 0);
+                    ImGui.InputInt(Tr("Seconds delay after combat"), ref this.AutoEndDelay, 0, 0);
                     ImGui.PopItemWidth();
                 }
 
@@ -136,7 +129,7 @@ namespace LMeter.Config
                 );
                 ImGui.SameLine();
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() - 1f);
-                ImGui.Text("强制结束战斗");
+                ImGui.Text(Tr("Force End Combat"));
 
                 DrawHelpers.DrawButton(
                     string.Empty,
@@ -147,52 +140,10 @@ namespace LMeter.Config
                 );
                 ImGui.SameLine();
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() - 1f);
-                ImGui.Text("清除 LMeter");
+                ImGui.Text(Tr("Clear LMeter"));
             }
 
             ImGui.EndChild();
-        }
-
-        public void TryReconnect()
-        {
-            ConnectionStatus status = Singletons.Get<LogClient>().Status;
-            if (
-                this.LastReconnectAttempt.HasValue
-                && (status == ConnectionStatus.NotConnected || status == ConnectionStatus.ConnectionFailed)
-            )
-            {
-                if (
-                    this.AutoReconnect
-                    && this.LastReconnectAttempt < DateTime.UtcNow - TimeSpan.FromSeconds(this.ReconnectDelay)
-                )
-                {
-                    Singletons.Get<LogClient>().Reset();
-                    this.LastReconnectAttempt = DateTime.UtcNow;
-                }
-            }
-            else
-            {
-                this.LastReconnectAttempt = DateTime.UtcNow;
-            }
-        }
-
-        public void TryEndEncounter()
-        {
-            if (Singletons.Get<LogClient>().Status == ConnectionStatus.Connected)
-            {
-                if (this.AutoEnd && CharacterState.IsInCombat())
-                {
-                    this.LastCombatTime = DateTime.UtcNow;
-                }
-                else if (
-                    this.LastCombatTime is not null
-                    && this.LastCombatTime < DateTime.UtcNow - TimeSpan.FromSeconds(this.AutoEndDelay)
-                )
-                {
-                    Singletons.Get<LogClient>().EndEncounter();
-                    this.LastCombatTime = null;
-                }
-            }
         }
     }
 }

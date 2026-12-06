@@ -2,6 +2,7 @@ using System.Numerics;
 using System.Text.Json.Serialization;
 using Dalamud.Bindings.ImGui;
 using LMeter.Helpers;
+using static LMeter.Localization.Loc;
 
 namespace LMeter.Config
 {
@@ -9,9 +10,9 @@ namespace LMeter.Config
     {
         [JsonIgnore]
         public bool Active { get; set; }
-        public string Name => "伤害数据";
+        public string Name => Tr("Bars");
 
-        private static readonly string[] _jobIconStyleOptions = ["类型1", "类型2"];
+        private static readonly string[] m_jobIconStyleOptions = [Tr("Style 1"), Tr("Style 2")];
 
         public int BarHeightType = 0;
         public int BarCount = 8;
@@ -38,7 +39,7 @@ namespace LMeter.Config
         public ConfigColor RankTextColor = new(1, 1, 1, 1);
         public bool RankTextShowOutline = true;
         public ConfigColor RankTextOutlineColor = new(0, 0, 0, 0.5f);
-        public string RankTextFontKey = FontsManager.DalamudFontKey;
+        public string RankTextFontKey = FontsManager.DALAMUD_FONT_KEY;
         public int RankTextFontId = 0;
         public bool AlwaysShowSelf = false;
 
@@ -48,7 +49,7 @@ namespace LMeter.Config
         public ConfigColor BarNameColor = new(1, 1, 1, 1);
         public bool BarNameShowOutline = true;
         public ConfigColor BarNameOutlineColor = new(0, 0, 0, 0.5f);
-        public string BarNameFontKey = FontsManager.DalamudFontKey;
+        public string BarNameFontKey = FontsManager.DALAMUD_FONT_KEY;
         public int BarNameFontId = 0;
         public bool UseCharacterName = false;
 
@@ -58,7 +59,7 @@ namespace LMeter.Config
         public ConfigColor BarDataColor = new(1, 1, 1, 1);
         public bool BarDataShowOutline = true;
         public ConfigColor BarDataOutlineColor = new(0, 0, 0, 0.5f);
-        public string BarDataFontKey = FontsManager.DalamudFontKey;
+        public string BarDataFontKey = FontsManager.DALAMUD_FONT_KEY;
         public int BarDataFontId = 0;
 
         public bool ShowColumnHeader;
@@ -69,7 +70,7 @@ namespace LMeter.Config
         public bool ColumnHeaderShowOutline = true;
         public ConfigColor ColumnHeaderOutlineColor = new(0, 0, 0, 0.5f);
         public Vector2 ColumnHeaderOffset = new();
-        public string ColumnHeaderFontKey = FontsManager.DalamudFontKey;
+        public string ColumnHeaderFontKey = FontsManager.DALAMUD_FONT_KEY;
         public int ColumnHeaderFontId = 0;
 
         public float BarFillHeight = 1f;
@@ -104,119 +105,119 @@ namespace LMeter.Config
         {
             if (ImGui.BeginChild($"##{this.Name}", new Vector2(size.X, size.Y), border))
             {
-                ImGui.Text("伤害数据类型");
-                ImGui.RadioButton("固定条数", ref this.BarHeightType, 0);
+                ImGui.Text(Tr("Bar Height Type"));
+                ImGui.RadioButton(Tr("Constant Bar Number"), ref this.BarHeightType, 0);
                 ImGui.SameLine();
-                ImGui.RadioButton("固定高度", ref this.BarHeightType, 1);
+                ImGui.RadioButton(Tr("Constant Bar Height"), ref this.BarHeightType, 1);
 
                 if (this.BarHeightType == 0)
                 {
-                    ImGui.DragInt("显示条数", ref this.BarCount, 1, 1, 48);
+                    ImGui.DragInt(Tr("Num Bars to Display"), ref this.BarCount, 1, 1, 48);
                 }
                 else if (this.BarHeightType == 1)
                 {
-                    ImGui.DragFloat("条形高度", ref this.BarHeight, .1f, 1, 100);
+                    ImGui.DragFloat(Tr("Bar Height"), ref this.BarHeight, .1f, 1, 100);
                 }
 
-                ImGui.DragInt("条形间距", ref this.BarGaps, 1, 0, 20);
+                ImGui.DragInt(Tr("Bar Gap Size"), ref this.BarGaps, 1, 0, 20);
 
                 ImGui.NewLine();
-                ImGui.DragFloat("填充高度（占条形高度百分比）", ref this.BarFillHeight, .1f, 0, 1f);
-                ImGui.Combo("填充方向", ref this.BarFillDirection, ["向上", "向下"], 2);
-                DrawHelpers.DrawColorSelector("数据条背景色", this.BarBackgroundColor);
+                ImGui.DragFloat(Tr("Bar Fill Height (% of Bar Height)"), ref this.BarFillHeight, .1f, 0, 1f);
+                ImGui.Combo(Tr("Bar Fill Direction"), ref this.BarFillDirection, [Tr("Up"), Tr("Down")], 2);
+                DrawHelpers.DrawColorSelector(Tr("Bar Background Color"), this.BarBackgroundColor);
 
                 ImGui.NewLine();
-                ImGui.Checkbox("显示职业图标", ref this.ShowJobIcon);
+                ImGui.Checkbox(Tr("Show Job Icon"), ref this.ShowJobIcon);
                 if (this.ShowJobIcon)
                 {
                     DrawHelpers.DrawNestIndicator(1);
                     ImGui.SameLine();
-                    ImGui.RadioButton("自动大小", ref this.JobIconSizeType, 0);
+                    ImGui.RadioButton(Tr("Automatic Size"), ref this.JobIconSizeType, 0);
                     ImGui.SameLine();
-                    ImGui.RadioButton("手动大小", ref this.JobIconSizeType, 1);
+                    ImGui.RadioButton(Tr("Manual Size"), ref this.JobIconSizeType, 1);
 
                     if (this.JobIconSizeType == 1)
                     {
                         DrawHelpers.DrawNestIndicator(1);
-                        ImGui.DragFloat2("大小##JobIconSize", ref this.JobIconSize);
+                        ImGui.DragFloat2(Tr("Size##JobIconSize"), ref this.JobIconSize);
                     }
 
                     DrawHelpers.DrawNestIndicator(1);
-                    ImGui.DragFloat2("职业图标偏移", ref this.JobIconOffset);
+                    ImGui.DragFloat2(Tr("Job Icon Offset"), ref this.JobIconOffset);
 
                     DrawHelpers.DrawNestIndicator(1);
                     ImGui.Combo(
-                        "职业图标样式",
+                        Tr("Job Icon Style"),
                         ref this.JobIconStyle,
-                        _jobIconStyleOptions,
-                        _jobIconStyleOptions.Length
+                        m_jobIconStyleOptions,
+                        m_jobIconStyleOptions.Length
                     );
                     DrawHelpers.DrawNestIndicator(1);
-                    DrawHelpers.DrawColorSelector("背景颜色##JobIcon", this.JobIconBackgroundColor);
+                    DrawHelpers.DrawColorSelector(Tr("Background Color##JobIcon"), this.JobIconBackgroundColor);
                 }
 
                 ImGui.NewLine();
-                ImGui.Checkbox("显示表头栏", ref this.ShowColumnHeader);
+                ImGui.Checkbox(Tr("Show Column Header Bar"), ref this.ShowColumnHeader);
                 if (this.ShowColumnHeader)
                 {
                     DrawHelpers.DrawNestIndicator(1);
-                    ImGui.DragFloat("表头高度", ref this.ColumnHeaderHeight);
+                    ImGui.DragFloat(Tr("Column Header Height"), ref this.ColumnHeaderHeight);
 
                     DrawHelpers.DrawNestIndicator(1);
-                    ImGui.DragFloat2("文字偏移", ref this.ColumnHeaderOffset);
+                    ImGui.DragFloat2(Tr("Text Offset"), ref this.ColumnHeaderOffset);
 
                     DrawHelpers.DrawNestIndicator(1);
-                    DrawHelpers.DrawColorSelector("表头背景色", this.ColumnHeaderColor);
+                    DrawHelpers.DrawColorSelector(Tr("Bars.Background Color"), this.ColumnHeaderColor);
 
                     DrawHelpers.DrawNestIndicator(1);
-                    DrawHelpers.DrawColorSelector("表头文字颜色", this.ColumnHeaderTextColor);
+                    DrawHelpers.DrawColorSelector(Tr("Bars.Text Color"), this.ColumnHeaderTextColor);
 
                     DrawHelpers.DrawNestIndicator(1);
-                    ImGui.Checkbox("使用表头字体", ref this.UseColumnFont);
+                    ImGui.Checkbox(Tr("Use Font from Column"), ref this.UseColumnFont);
                     if (!this.UseColumnFont)
                     {
                         DrawHelpers.DrawNestIndicator(2);
                         DrawHelpers.DrawFontSelector(
-                            "字体##Column",
+                            Tr("Font##Column"),
                             ref this.ColumnHeaderFontKey,
                             ref this.ColumnHeaderFontId
                         );
                     }
 
                     DrawHelpers.DrawNestIndicator(1);
-                    ImGui.Checkbox("显示描边", ref this.ColumnHeaderShowOutline);
+                    ImGui.Checkbox(Tr("Show Outline"), ref this.ColumnHeaderShowOutline);
                     if (this.ColumnHeaderShowOutline)
                     {
                         DrawHelpers.DrawNestIndicator(2);
-                        DrawHelpers.DrawColorSelector("表头描边颜色", this.ColumnHeaderOutlineColor);
+                        DrawHelpers.DrawColorSelector(Tr("Column Header Color"), this.ColumnHeaderOutlineColor);
                     }
                 }
 
                 ImGui.NewLine();
-                ImGui.Checkbox("伤害数据使用职业颜色", ref this.UseJobColor);
+                ImGui.Checkbox(Tr("Use Job Colors for Bars"), ref this.UseJobColor);
                 if (!this.UseJobColor)
                 {
                     DrawHelpers.DrawNestIndicator(1);
-                    DrawHelpers.DrawColorSelector("条形颜色", this.BarColor);
+                    DrawHelpers.DrawColorSelector(Tr("Bar Color"), this.BarColor);
                 }
 
-                ImGui.Checkbox("个人数据使用自定义颜色", ref this.UseCustomColorForSelf);
+                ImGui.Checkbox(Tr("Use Custom Color for your own bar"), ref this.UseCustomColorForSelf);
                 if (this.UseCustomColorForSelf)
                 {
                     DrawHelpers.DrawNestIndicator(1);
-                    DrawHelpers.DrawColorSelector("颜色", this.CustomColorForSelf);
+                    DrawHelpers.DrawColorSelector(Tr("Self Color"), this.CustomColorForSelf);
                 }
 
-                ImGui.Checkbox("使用角色名替代 'YOU'", ref this.UseCharacterName);
+                ImGui.Checkbox(Tr("Use your name instead of 'YOU'"), ref this.UseCharacterName);
                 if (this.BarHeightType == 0)
                 {
-                    ImGui.Checkbox("始终显示自己伤害数据", ref this.AlwaysShowSelf);
+                    ImGui.Checkbox(Tr("Always show your own bar"), ref this.AlwaysShowSelf);
                 }
 
                 ImGui.NewLine();
-                DrawHelpers.DrawRoundingOptions("顶部圆角", 0, this.TopBarRounding);
-                DrawHelpers.DrawRoundingOptions("中部圆角", 0, this.MiddleBarRounding);
-                DrawHelpers.DrawRoundingOptions("底部圆角", 0, this.BottomBarRounding);
+                DrawHelpers.DrawRoundingOptions(Tr("Top Bar Rounded Corners"), 0, this.TopBarRounding);
+                DrawHelpers.DrawRoundingOptions(Tr("Middle Bar Rounded Corners"), 0, this.MiddleBarRounding);
+                DrawHelpers.DrawRoundingOptions(Tr("Bottom Bar Rounded Corners"), 0, this.BottomBarRounding);
             }
 
             ImGui.EndChild();

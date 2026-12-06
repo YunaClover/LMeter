@@ -33,6 +33,7 @@ namespace LMeter.Helpers
     public enum ZoneType
     {
         GoldSaucer,
+        FrontLine,
         PlayerHouse,
     }
 

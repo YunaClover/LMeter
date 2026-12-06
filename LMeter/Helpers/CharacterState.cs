@@ -11,6 +11,8 @@ namespace LMeter.Helpers
     public static class CharacterState
     {
         private static readonly uint[] m_goldSaucerIds = [144, 388, 389, 390, 391, 579, 792, 899, 941];
+        // Frontline territories: 888 (Seal Rock), 502 (Onsal Hakair), 701 (Wolves' Den Pier), 554 (Fields of Glory), 1313 (Borderland Ruins)
+        private static readonly uint[] m_frontlineIds = [888, 502, 701, 554, 1313];
         private static readonly ushort[] m_houseIds = [
             // Small, Medium, Large, Chamber, Apartment
             282, 283, 284, 384, 608, // Mist
@@ -57,6 +59,7 @@ namespace LMeter.Helpers
             zone switch
             {
                 ZoneType.GoldSaucer => m_goldSaucerIds.Any(id => id == Singletons.Get<IClientState>().TerritoryType),
+                ZoneType.FrontLine => m_frontlineIds.Any(id => id == Singletons.Get<IClientState>().TerritoryType),
                 ZoneType.PlayerHouse => m_houseIds.Any(id => id == Singletons.Get<IClientState>().TerritoryType),
                 _ => false,
             };

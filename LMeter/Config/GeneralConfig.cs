@@ -4,13 +4,14 @@ using System.Runtime.CompilerServices;
 using Dalamud.Bindings.ImGui;
 using LMeter.Helpers;
 using Newtonsoft.Json;
+using static LMeter.Localization.Loc;
 
 namespace LMeter.Config
 {
     public class GeneralConfig : IConfigPage
     {
         [JsonIgnore]
-        private static readonly string[] _meterTypeOptions = Enum.GetNames<MeterDataType>();
+        private static readonly string[] m_meterTypeOptions = Enum.GetNames<MeterDataType>();
 
         [JsonIgnore]
         public bool Preview = false;
@@ -18,8 +19,7 @@ namespace LMeter.Config
         [JsonIgnore]
         public bool Active { get; set; }
 
-        public string Name => "一般";
-
+        public string Name => Tr("General");
         public Vector2 Position = Vector2.Zero;
         public Vector2 Size = new(ImGui.GetMainViewport().Size.Y * 16 / 90, ImGui.GetMainViewport().Size.Y / 10);
         public bool Lock = false;
@@ -41,42 +41,42 @@ namespace LMeter.Config
             if (ImGui.BeginChild($"##{this.Name}", new Vector2(size.X, size.Y), border))
             {
                 Vector2 screenSize = ImGui.GetMainViewport().Size;
-                ImGui.DragFloat2("位置", ref this.Position, 1, -screenSize.X / 2, screenSize.X / 2);
-                ImGui.DragFloat2("大小", ref this.Size, 1, 0, screenSize.Y);
-                ImGui.Checkbox("锁定", ref this.Lock);
-                ImGui.Checkbox("点击穿透", ref this.ClickThrough);
-                ImGui.Checkbox("预览", ref this.Preview);
+                ImGui.DragFloat2(Tr("Position"), ref this.Position, 1, -screenSize.X / 2, screenSize.X / 2);
+                ImGui.DragFloat2(Tr("General.Size"), ref this.Size, 1, 0, screenSize.Y);
+                ImGui.Checkbox(Tr("Lock"), ref this.Lock);
+                ImGui.Checkbox(Tr("Click Through"), ref this.ClickThrough);
+                ImGui.Checkbox(Tr("Preview"), ref this.Preview);
                 ImGui.NewLine();
 
-                DrawHelpers.DrawColorSelector("背景颜色", this.BackgroundColor);
-                DrawHelpers.DrawRoundingOptions("使用圆角", 0, this.Rounding);
+                DrawHelpers.DrawColorSelector(Tr("General.Background Color"), this.BackgroundColor);
+                DrawHelpers.DrawRoundingOptions(Tr("Use Rounded Corners"), 0, this.Rounding);
 
                 ImGui.NewLine();
-                ImGui.Checkbox("显示边框", ref this.ShowBorder);
+                ImGui.Checkbox(Tr("Show Border"), ref this.ShowBorder);
                 if (this.ShowBorder)
                 {
                     DrawHelpers.DrawNestIndicator(1);
-                    ImGui.DragInt("边宽粗细", ref this.BorderThickness, 1, 1, 20);
+                    ImGui.DragInt(Tr("Border Thickness"), ref this.BorderThickness, 1, 1, 20);
 
                     DrawHelpers.DrawNestIndicator(1);
-                    DrawHelpers.DrawColorSelector("边款颜色", this.BorderColor);
+                    DrawHelpers.DrawColorSelector(Tr("Border Color"), this.BorderColor);
 
                     DrawHelpers.DrawNestIndicator(1);
-                    DrawHelpers.DrawRoundingOptions("使用圆角##Border", 1, this.BorderRounding);
+                    DrawHelpers.DrawRoundingOptions(Tr("Use Rounded Corners##Border"), 1, this.BorderRounding);
 
                     DrawHelpers.DrawNestIndicator(1);
-                    ImGui.Checkbox("隐藏标题周围边框", ref this.BorderAroundBars);
+                    ImGui.Checkbox(Tr("Hide border around Header"), ref this.BorderAroundBars);
                 }
 
                 ImGui.NewLine();
                 ImGui.Combo(
-                    "排序类型",
+                    Tr("Sort Type"),
                     ref Unsafe.As<MeterDataType, int>(ref this.DataType),
-                    _meterTypeOptions,
-                    _meterTypeOptions.Length
+                    m_meterTypeOptions,
+                    m_meterTypeOptions.Length
                 );
 
-                ImGui.Checkbox("进入战斗时返回当前数据", ref this.ReturnToCurrent);
+                ImGui.Checkbox(Tr("Return to Current Data when entering combat"), ref this.ReturnToCurrent);
             }
 
             ImGui.EndChild();

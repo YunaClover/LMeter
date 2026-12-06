@@ -2,6 +2,7 @@
 using System.Text.Json.Serialization;
 using Dalamud.Bindings.ImGui;
 using LMeter.Helpers;
+using static LMeter.Localization.Loc;
 
 namespace LMeter.Config
 {
@@ -10,7 +11,7 @@ namespace LMeter.Config
         [JsonIgnore]
         public bool Active { get; set; }
 
-        public string Name => "更新日志";
+        public string Name => Tr("Changelog");
 
         public IConfigPage GetDefault() => new AboutPage();
 
@@ -40,7 +41,7 @@ namespace LMeter.Config
                 // ImGui.SetCursorPosY(ImGui.GetCursorPosY() + headerSize.Y);
                 // DrawHelpers.DrawSpacing(1);
 
-                ImGui.Text("更新日志");
+                ImGui.Text(Tr("Changelog"));
                 Vector2 changeLogSize = new(size.X - padX * 2, size.Y - ImGui.GetCursorPosY() - padY - 30);
 
                 if (ImGui.BeginChild("##Changelog", changeLogSize, true))

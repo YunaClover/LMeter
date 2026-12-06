@@ -8,6 +8,7 @@ using Dalamud.Interface;
 using LMeter.Act;
 using LMeter.Helpers;
 using Newtonsoft.Json;
+using static LMeter.Localization.Loc;
 
 namespace LMeter.Config
 {
@@ -17,21 +18,21 @@ namespace LMeter.Config
         public static readonly string[] OperatorOptions = ["AND", "OR", "XOR"];
 
         [JsonIgnore]
-        public static readonly string[] ResultOptions = ["显示", "隐藏"];
+        public static readonly string[] ResultOptions = [Tr("Show"), Tr("Hide")];
 
         [JsonIgnore]
-        private int _swapX = -1;
+        private int m_swapX = -1;
 
         [JsonIgnore]
-        private int _swapY = -1;
+        private int m_swapY = -1;
 
         [JsonIgnore]
-        private int _selectedIndex = 0;
+        private int m_selectedIndex = 0;
 
         [JsonIgnore]
         public bool Active { get; set; }
 
-        public string Name => "可见性";
+        public string Name => Tr("Visibility");
 
         public List<VisibilityCondition> VisibilityConditions = [];
         public bool Initialized = false;
@@ -91,15 +92,15 @@ namespace LMeter.Config
             }
 
             float posY = ImGui.GetCursorPosY();
-            ImGui.Checkbox("始终隐藏", ref this.AlwaysHide);
-            ImGui.Checkbox("被游戏界面遮挡时隐藏", ref this.ShouldClip);
-            ImGui.Checkbox("鼠标悬停时始终显示", ref this.ShowOnMouseover);
-            ImGui.Checkbox("未连接ACT时隐藏", ref this.HideIfNotConnected);
+            ImGui.Checkbox(Tr("Always Hide"), ref this.AlwaysHide);
+            ImGui.Checkbox(Tr("Hide When Covered by Game UI Elements"), ref this.ShouldClip);
+            ImGui.Checkbox(Tr("Always Show When Hovered by Mouse"), ref this.ShowOnMouseover);
+            ImGui.Checkbox(Tr("Always Hide When Not Connected to ACT"), ref this.HideIfNotConnected);
             size = new(size.X, size.Y - (ImGui.GetCursorPosY() - posY));
 
             if (ImGui.BeginChild("##VisibilityOptionConfig", new Vector2(size.X, size.Y), border))
             {
-                ImGui.Text("可见性条件");
+                ImGui.Text(Tr("Visibility Conditions"));
 
                 ImGuiTableFlags tableFlags =
                     ImGuiTableFlags.RowBg
@@ -121,10 +122,10 @@ namespace LMeter.Config
                     Vector2 buttonSize = new(30, 0);
                     int buttonCount = this.VisibilityConditions.Count > 1 ? 5 : 3;
                     float actionsWidth = buttonSize.X * buttonCount + padX * (buttonCount - 1);
-                    ImGui.TableSetupColumn("运算符", ImGuiTableColumnFlags.WidthFixed, 60, 0);
-                    ImGui.TableSetupColumn("反转", ImGuiTableColumnFlags.WidthFixed, 35, 1);
-                    ImGui.TableSetupColumn("条件类型", ImGuiTableColumnFlags.WidthStretch, 0, 2);
-                    ImGui.TableSetupColumn("操作", ImGuiTableColumnFlags.WidthFixed, actionsWidth, 3);
+                    ImGui.TableSetupColumn(Tr("Operator"), ImGuiTableColumnFlags.WidthFixed, 60, 0);
+                    ImGui.TableSetupColumn(Tr("Invert"), ImGuiTableColumnFlags.WidthFixed, 35, 1);
+                    ImGui.TableSetupColumn(Tr("Condition Type"), ImGuiTableColumnFlags.WidthStretch, 0, 2);
+                    ImGui.TableSetupColumn(Tr("Actions"), ImGuiTableColumnFlags.WidthFixed, actionsWidth, 3);
                     ImGui.TableSetupScrollFreeze(0, 1);
                     ImGui.TableHeadersRow();
 
@@ -142,7 +143,7 @@ namespace LMeter.Config
                         string.Empty,
                         FontAwesomeIcon.Plus,
                         () => this.AddOption(),
-                        "新建条件",
+                        Tr("New Condition"),
                         buttonSize
                     );
                     ImGui.SameLine();
@@ -150,36 +151,36 @@ namespace LMeter.Config
                         string.Empty,
                         FontAwesomeIcon.Download,
                         () => this.ImportOption(),
-                        "导入条件",
+                        Tr("Import Condition"),
                         buttonSize
                     );
 
                     ImGui.EndTable();
 
                     if (
-                        _swapX < this.VisibilityConditions.Count
-                        && _swapX >= 0
-                        && _swapY < this.VisibilityConditions.Count
-                        && _swapY >= 0
+                        m_swapX < this.VisibilityConditions.Count
+                        && m_swapX >= 0
+                        && m_swapY < this.VisibilityConditions.Count
+                        && m_swapY >= 0
                     )
                     {
-                        VisibilityCondition temp = this.VisibilityConditions[_swapX];
-                        this.VisibilityConditions[_swapX] = this.VisibilityConditions[_swapY];
-                        this.VisibilityConditions[_swapY] = temp;
+                        VisibilityCondition temp = this.VisibilityConditions[m_swapX];
+                        this.VisibilityConditions[m_swapX] = this.VisibilityConditions[m_swapY];
+                        this.VisibilityConditions[m_swapY] = temp;
 
-                        _swapX = -1;
-                        _swapY = -1;
+                        m_swapX = -1;
+                        m_swapY = -1;
                     }
                 }
 
-                ImGui.Text("结果为真时:");
+                ImGui.Text(Tr("Action if result is true:"));
                 ImGui.SameLine();
                 ImGui.PushItemWidth(100);
                 ImGui.SetCursorPos(ImGui.GetCursorPos() + new Vector2(0f, -2f));
                 ImGui.Combo("##ResultCombo", ref this.ResultOption, ResultOptions, ResultOptions.Length);
                 ImGui.PopItemWidth();
 
-                ImGui.Text($"编辑条件 {_selectedIndex + 1}");
+                ImGui.Text(Tr("Edit Condition {0}", m_selectedIndex + 1));
                 if (
                     ImGui.BeginChild(
                         "##ConditionEdit",
@@ -188,7 +189,7 @@ namespace LMeter.Config
                     )
                 )
                 {
-                    VisibilityCondition selectedOption = this.VisibilityConditions[_selectedIndex];
+                    VisibilityCondition selectedOption = this.VisibilityConditions[m_selectedIndex];
                     selectedOption.DrawConfig(ImGui.GetWindowSize(), padX, padX);
 
                     ImGui.EndChild();
@@ -249,7 +250,7 @@ namespace LMeter.Config
                     string.Empty,
                     FontAwesomeIcon.Pen,
                     () => this.SelectOption(i),
-                    "编辑条件",
+                    Tr("Edit Condition"),
                     buttonSize
                 );
 
@@ -260,7 +261,7 @@ namespace LMeter.Config
                         string.Empty,
                         FontAwesomeIcon.ArrowUp,
                         () => this.Swap(i, i - 1),
-                        "上移",
+                        Tr("Move Up"),
                         buttonSize
                     );
 
@@ -269,7 +270,7 @@ namespace LMeter.Config
                         string.Empty,
                         FontAwesomeIcon.ArrowDown,
                         () => this.Swap(i, i + 1),
-                        "下移",
+                        Tr("Move Down"),
                         buttonSize
                     );
                 }
@@ -279,7 +280,7 @@ namespace LMeter.Config
                     string.Empty,
                     FontAwesomeIcon.Upload,
                     () => this.ExportOption(i),
-                    "导出条件",
+                    Tr("Export Condition"),
                     buttonSize
                 );
                 if (this.VisibilityConditions.Count > 1)
@@ -289,7 +290,7 @@ namespace LMeter.Config
                         string.Empty,
                         FontAwesomeIcon.Trash,
                         () => this.RemoveOption(i),
-                        "删除条件",
+                        Tr("Remove Condition"),
                         buttonSize
                     );
                 }
@@ -298,7 +299,7 @@ namespace LMeter.Config
 
         private void SelectOption(int i)
         {
-            _selectedIndex = i;
+            m_selectedIndex = i;
         }
 
         private void AddOption(VisibilityCondition? newOption = null)
@@ -333,21 +334,21 @@ namespace LMeter.Config
             if (i < this.VisibilityConditions.Count && i >= 0)
             {
                 this.VisibilityConditions.RemoveAt(i);
-                _selectedIndex = Math.Clamp(_selectedIndex, 0, this.VisibilityConditions.Count - 1);
+                m_selectedIndex = Math.Clamp(m_selectedIndex, 0, this.VisibilityConditions.Count - 1);
             }
         }
 
         private void Swap(int x, int y)
         {
-            _swapX = x;
-            _swapY = y;
+            m_swapX = x;
+            m_swapY = y;
         }
     }
 
     public class VisibilityCondition
     {
         [JsonIgnore]
-        private string _customJobInput = string.Empty;
+        private string m_customJobInput = string.Empty;
 
         public bool Inverted = false;
         public BooleanOperator Operator = BooleanOperator.And;
@@ -379,47 +380,47 @@ namespace LMeter.Config
         public void DrawConfig(Vector2 size, float padX, float padY)
         {
             ImGui.RadioButton(
-                "始终为真",
+                Tr("Always True"),
                 ref Unsafe.As<VisibilityConditionType, int>(ref this.ConditionType),
                 (int)VisibilityConditionType.AlwaysTrue
             );
             ImGui.RadioButton(
-                "战斗中",
+                Tr("In Combat"),
                 ref Unsafe.As<VisibilityConditionType, int>(ref this.ConditionType),
                 (int)VisibilityConditionType.InCombat
             );
             ImGui.RadioButton(
-                "副本中",
+                Tr("In Duty"),
                 ref Unsafe.As<VisibilityConditionType, int>(ref this.ConditionType),
                 (int)VisibilityConditionType.InDuty
             );
             ImGui.RadioButton(
-                "过场动画中",
+                Tr("Performing"),
                 ref Unsafe.As<VisibilityConditionType, int>(ref this.ConditionType),
                 (int)VisibilityConditionType.Performing
             );
 
             ImGui.RadioButton(
-                "指定区域",
+                Tr("In Zone"),
                 ref Unsafe.As<VisibilityConditionType, int>(ref this.ConditionType),
                 (int)VisibilityConditionType.Zone
             );
             if (this.ConditionType == VisibilityConditionType.Zone)
             {
                 DrawHelpers.DrawNestIndicator(1);
-                ImGui.RadioButton("金蝶", ref Unsafe.As<ZoneType, int>(ref this.Zone), (int)ZoneType.GoldSaucer);
+                ImGui.RadioButton(Tr("Gold Saucer"), ref Unsafe.As<ZoneType, int>(ref this.Zone), (int)ZoneType.GoldSaucer);
                 DrawHelpers.DrawNestIndicator(1);
-                ImGui.RadioButton("纷争前线", ref Unsafe.As<ZoneType, int>(ref this.Zone), (int)ZoneType.FrontLine);
+                ImGui.RadioButton(Tr("FrontLine"), ref Unsafe.As<ZoneType, int>(ref this.Zone), (int)ZoneType.FrontLine);
                 DrawHelpers.DrawNestIndicator(1);
                 ImGui.RadioButton(
-                    "玩家住宅",
+                    Tr("Player House"),
                     ref Unsafe.As<ZoneType, int>(ref this.Zone),
                     (int)ZoneType.PlayerHouse
                 );
             }
 
             ImGui.RadioButton(
-                "职业",
+                Tr("Job"),
                 ref Unsafe.As<VisibilityConditionType, int>(ref this.ConditionType),
                 (int)VisibilityConditionType.Job
             );
@@ -428,7 +429,7 @@ namespace LMeter.Config
                 DrawHelpers.DrawNestIndicator(1);
                 string[] jobTypeOptions = Enum.GetNames<JobType>();
                 ImGui.Combo(
-                    "职业选择",
+                    Tr("Job Select"),
                     ref Unsafe.As<JobType, int>(ref this.ShowForJobTypes),
                     jobTypeOptions,
                     jobTypeOptions.Length
@@ -436,23 +437,23 @@ namespace LMeter.Config
 
                 if (this.ShowForJobTypes == JobType.Custom)
                 {
-                    if (string.IsNullOrEmpty(_customJobInput))
+                    if (string.IsNullOrEmpty(m_customJobInput))
                     {
-                        _customJobInput = this.CustomJobString.ToUpper();
+                        m_customJobInput = this.CustomJobString.ToUpper();
                     }
 
                     DrawHelpers.DrawNestIndicator(1);
                     if (
                         ImGui.InputTextWithHint(
-                            "自定义职业列表",
-                            "逗号分隔 (如: WAR, SAM, BLM)",
-                            ref _customJobInput,
+                            Tr("Custom Job List"),
+                            Tr("Comma Separated List (ex: WAR, SAM, BLM)"),
+                            ref m_customJobInput,
                             100,
                             ImGuiInputTextFlags.EnterReturnsTrue
                         )
                     )
                     {
-                        IEnumerable<string> jobStrings = _customJobInput.Split(',').Select(j => j.Trim());
+                        IEnumerable<string> jobStrings = m_customJobInput.Split(',').Select(j => j.Trim());
                         List<Job> jobList = [];
                         foreach (string j in jobStrings)
                         {
@@ -463,13 +464,13 @@ namespace LMeter.Config
                             else
                             {
                                 jobList.Clear();
-                                _customJobInput = string.Empty;
+                                m_customJobInput = string.Empty;
                                 break;
                             }
                         }
 
-                        _customJobInput = _customJobInput.ToUpper();
-                        this.CustomJobString = _customJobInput;
+                        m_customJobInput = m_customJobInput.ToUpper();
+                        this.CustomJobString = m_customJobInput;
                         this.CustomJobList = jobList;
                     }
                 }

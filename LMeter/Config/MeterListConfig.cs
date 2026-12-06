@@ -8,23 +8,24 @@ using Dalamud.Interface.ImGuiNotification;
 using LMeter.Helpers;
 using LMeter.Meter;
 using Newtonsoft.Json;
+using static LMeter.Localization.Loc;
 
 namespace LMeter.Config
 {
     public class MeterListConfig : IConfigPage
     {
         [JsonIgnore]
-        private string _input = string.Empty;
+        private string m_input = string.Empty;
 
         [JsonIgnore]
-        private MeterDataType _meterDataType = MeterDataType.Damage;
+        private MeterDataType m_meterDataType = MeterDataType.Damage;
 
-        private const float MenuBarHeight = 40;
+        private const float MENU_BAR_HEIGHT = 40;
 
         [JsonIgnore]
         public bool Active { get; set; }
 
-        public string Name => "配置文件";
+        public string Name => Tr("Profiles");
 
         public List<MeterWindow> Meters { get; set; }
 
@@ -77,23 +78,23 @@ namespace LMeter.Config
             float meterTypeWidth = 100f;
             float textInputWidth = size.X - meterTypeWidth - buttonSize.X * 2 - padX * 5;
 
-            if (ImGui.BeginChild("##Buttons", new Vector2(size.X, MenuBarHeight), true))
+            if (ImGui.BeginChild("##Buttons", new Vector2(size.X, MENU_BAR_HEIGHT), true))
             {
                 ImGui.PushItemWidth(textInputWidth);
-                ImGui.InputTextWithHint("##Input", "配置名称/导入配置字符串", ref _input, 10000);
+                ImGui.InputTextWithHint("##Input", Tr("Profile Name/Import String"), ref m_input, 10000);
                 ImGui.PopItemWidth();
 
                 ImGui.PushItemWidth(meterTypeWidth);
                 ImGui.SameLine();
-                ImGui.Combo("", ref Unsafe.As<MeterDataType, int>(ref _meterDataType), ["伤害", "治疗"], 2);
+                ImGui.Combo("", ref Unsafe.As<MeterDataType, int>(ref m_meterDataType), [Tr("Damage"), Tr("Healing")], 2);
                 ImGui.PopItemWidth();
 
                 ImGui.SameLine();
                 DrawHelpers.DrawButton(
                     string.Empty,
                     FontAwesomeIcon.Plus,
-                    () => CreateMeter(_input, _meterDataType),
-                    "新建统计窗口",
+                    () => CreateMeter(m_input, m_meterDataType),
+                    Tr("Create new Meter"),
                     buttonSize
                 );
 
@@ -101,8 +102,8 @@ namespace LMeter.Config
                 DrawHelpers.DrawButton(
                     string.Empty,
                     FontAwesomeIcon.Download,
-                    () => ImportMeter(_input),
-                    "从字符串导入统计窗口",
+                    () => ImportMeter(m_input),
+                    Tr("Import new Meter"),
                     buttonSize
                 );
                 ImGui.PopItemWidth();
@@ -121,14 +122,14 @@ namespace LMeter.Config
                 | ImGuiTableFlags.ScrollY
                 | ImGuiTableFlags.NoSavedSettings;
 
-            if (ImGui.BeginTable("##Meter_Table", 3, flags, new Vector2(size.X, size.Y - MenuBarHeight)))
+            if (ImGui.BeginTable("##Meter_Table", 3, flags, new Vector2(size.X, size.Y - MENU_BAR_HEIGHT)))
             {
                 Vector2 buttonsize = new(30, 0);
                 float actionsWidth = buttonsize.X * 3 + padX * 2;
 
-                ImGui.TableSetupColumn("启用", ImGuiTableColumnFlags.WidthFixed, 46, 0);
-                ImGui.TableSetupColumn("配置名称", ImGuiTableColumnFlags.WidthStretch, 0, 1);
-                ImGui.TableSetupColumn("操作", ImGuiTableColumnFlags.WidthFixed, actionsWidth, 2);
+                ImGui.TableSetupColumn(Tr("Enabled"), ImGuiTableColumnFlags.WidthFixed, 46, 0);
+                ImGui.TableSetupColumn(Tr("Profile Name"), ImGuiTableColumnFlags.WidthStretch, 0, 1);
+                ImGui.TableSetupColumn(Tr("Actions"), ImGuiTableColumnFlags.WidthFixed, actionsWidth, 2);
 
                 ImGui.TableSetupScrollFreeze(0, 1);
                 ImGui.TableHeadersRow();
@@ -138,8 +139,8 @@ namespace LMeter.Config
                     MeterWindow meter = this.Meters[i];
 
                     if (
-                        !string.IsNullOrEmpty(_input)
-                        && !meter.Name.Contains(_input, StringComparison.OrdinalIgnoreCase)
+                        !string.IsNullOrEmpty(m_input)
+                        && !meter.Name.Contains(m_input, StringComparison.OrdinalIgnoreCase)
                     )
                     {
                         continue;
@@ -167,7 +168,7 @@ namespace LMeter.Config
                             string.Empty,
                             FontAwesomeIcon.Pen,
                             () => EditMeter(meter),
-                            "编辑",
+                            Tr("Edit"),
                             buttonsize
                         );
 
@@ -176,7 +177,7 @@ namespace LMeter.Config
                             string.Empty,
                             FontAwesomeIcon.Upload,
                             () => ExportMeter(meter),
-                            "导出",
+                            Tr("Export"),
                             buttonsize
                         );
 
@@ -185,7 +186,7 @@ namespace LMeter.Config
                             string.Empty,
                             FontAwesomeIcon.Trash,
                             () => DeleteMeter(meter),
-                            "删除",
+                            Tr("Delete"),
                             buttonsize
                         );
                     }
@@ -202,7 +203,7 @@ namespace LMeter.Config
                 this.Meters.Add(MeterWindow.GetDefaultMeter(dataType, name));
             }
 
-            _input = string.Empty;
+            m_input = string.Empty;
         }
 
         private void EditMeter(MeterWindow meter)
@@ -233,7 +234,7 @@ namespace LMeter.Config
                 DrawHelpers.DrawNotification("Failed to Import Meter!", NotificationType.Error);
             }
 
-            _input = string.Empty;
+            m_input = string.Empty;
         }
 
         private void ExportMeter(MeterWindow meter)

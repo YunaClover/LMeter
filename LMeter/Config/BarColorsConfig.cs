@@ -2,6 +2,7 @@ using System.Numerics;
 using System.Text.Json.Serialization;
 using Dalamud.Bindings.ImGui;
 using LMeter.Helpers;
+using static LMeter.Localization.Loc;
 
 namespace LMeter.Config
 {
@@ -10,7 +11,7 @@ namespace LMeter.Config
         [JsonIgnore]
         public bool Active { get; set; }
 
-        public string Name => "职业颜色";
+        public string Name => Tr("Colors");
 
         public IConfigPage GetDefault() => new BarColorsConfig();
 
@@ -97,50 +98,50 @@ namespace LMeter.Config
         {
             if (ImGui.BeginChild($"##{this.Name}", new Vector2(size.X, size.Y), border))
             {
-                DrawHelpers.DrawColorSelector("骑士 (PLD)", this.PLDColor);
-                DrawHelpers.DrawColorSelector("战士 (WAR)", this.WARColor);
-                DrawHelpers.DrawColorSelector("暗黑骑士 (DRK)", this.DRKColor);
-                DrawHelpers.DrawColorSelector("枪刃 (GNB)", this.GNBColor);
+                DrawHelpers.DrawColorSelector(Tr("PLD"), this.PLDColor);
+                DrawHelpers.DrawColorSelector(Tr("WAR"), this.WARColor);
+                DrawHelpers.DrawColorSelector(Tr("DRK"), this.DRKColor);
+                DrawHelpers.DrawColorSelector(Tr("GNB"), this.GNBColor);
 
                 ImGui.NewLine();
-                DrawHelpers.DrawColorSelector("学者 (SCH)", this.SCHColor);
-                DrawHelpers.DrawColorSelector("白魔法师 (WHM)", this.WHMColor);
-                DrawHelpers.DrawColorSelector("占星术士 (AST)", this.ASTColor);
-                DrawHelpers.DrawColorSelector("贤者 (SGE)", this.SGEColor);
+                DrawHelpers.DrawColorSelector(Tr("SCH"), this.SCHColor);
+                DrawHelpers.DrawColorSelector(Tr("WHM"), this.WHMColor);
+                DrawHelpers.DrawColorSelector(Tr("AST"), this.ASTColor);
+                DrawHelpers.DrawColorSelector(Tr("SGE"), this.SGEColor);
 
                 ImGui.NewLine();
-                DrawHelpers.DrawColorSelector("武僧 (MNK)", this.MNKColor);
-                DrawHelpers.DrawColorSelector("忍者 (NIN)", this.NINColor);
-                DrawHelpers.DrawColorSelector("龙骑士 (DRG)", this.DRGColor);
-                DrawHelpers.DrawColorSelector("武士 (SAM)", this.SAMColor);
-                DrawHelpers.DrawColorSelector("镰刀师 (RPR)", this.RPRColor);
-                DrawHelpers.DrawColorSelector("蝰蛇 (VPR)", this.VPRColor);
+                DrawHelpers.DrawColorSelector(Tr("MNK"), this.MNKColor);
+                DrawHelpers.DrawColorSelector(Tr("NIN"), this.NINColor);
+                DrawHelpers.DrawColorSelector(Tr("DRG"), this.DRGColor);
+                DrawHelpers.DrawColorSelector(Tr("SAM"), this.SAMColor);
+                DrawHelpers.DrawColorSelector(Tr("RPR"), this.RPRColor);
+                DrawHelpers.DrawColorSelector(Tr("VPR"), this.VPRColor);
 
                 ImGui.NewLine();
-                DrawHelpers.DrawColorSelector("诗人 (BRD)", this.BRDColor);
-                DrawHelpers.DrawColorSelector("机工士 (MCH)", this.MCHColor);
-                DrawHelpers.DrawColorSelector("舞者 (DNC)", this.DNCColor);
+                DrawHelpers.DrawColorSelector(Tr("BRD"), this.BRDColor);
+                DrawHelpers.DrawColorSelector(Tr("MCH"), this.MCHColor);
+                DrawHelpers.DrawColorSelector(Tr("DNC"), this.DNCColor);
 
                 ImGui.NewLine();
-                DrawHelpers.DrawColorSelector("黑魔法师 (BLM)", this.BLMColor);
-                DrawHelpers.DrawColorSelector("召唤师 (SMN)", this.SMNColor);
-                DrawHelpers.DrawColorSelector("赤魔法师 (RDM)", this.RDMColor);
-                DrawHelpers.DrawColorSelector("魔装机师 (PCT)", this.PCTColor);
-                DrawHelpers.DrawColorSelector("青魔法师 (BLU)", this.BLUColor);
+                DrawHelpers.DrawColorSelector(Tr("BLM"), this.BLMColor);
+                DrawHelpers.DrawColorSelector(Tr("SMN"), this.SMNColor);
+                DrawHelpers.DrawColorSelector(Tr("RDM"), this.RDMColor);
+                DrawHelpers.DrawColorSelector(Tr("PCT"), this.PCTColor);
+                DrawHelpers.DrawColorSelector(Tr("BLU"), this.BLUColor);
 
                 ImGui.NewLine();
-                DrawHelpers.DrawColorSelector("剑术师 (GLA)", this.GLAColor);
-                DrawHelpers.DrawColorSelector("斧术师 (MRD)", this.MRDColor);
-                DrawHelpers.DrawColorSelector("幻术师 (CNJ)", this.CNJColor);
-                DrawHelpers.DrawColorSelector("格斗家 (PGL)", this.PGLColor);
-                DrawHelpers.DrawColorSelector("盗贼 (ROG)", this.ROGColor);
-                DrawHelpers.DrawColorSelector("枪术师 (LNC)", this.LNCColor);
-                DrawHelpers.DrawColorSelector("弓箭手 (ARC)", this.ARCColor);
-                DrawHelpers.DrawColorSelector("咒术师 (THM)", this.THMColor);
-                DrawHelpers.DrawColorSelector("秘术师 (ACN)", this.ACNColor);
+                DrawHelpers.DrawColorSelector(Tr("GLA"), this.GLAColor);
+                DrawHelpers.DrawColorSelector(Tr("MRD"), this.MRDColor);
+                DrawHelpers.DrawColorSelector(Tr("CNJ"), this.CNJColor);
+                DrawHelpers.DrawColorSelector(Tr("PGL"), this.PGLColor);
+                DrawHelpers.DrawColorSelector(Tr("ROG"), this.ROGColor);
+                DrawHelpers.DrawColorSelector(Tr("LNC"), this.LNCColor);
+                DrawHelpers.DrawColorSelector(Tr("ARC"), this.ARCColor);
+                DrawHelpers.DrawColorSelector(Tr("THM"), this.THMColor);
+                DrawHelpers.DrawColorSelector(Tr("ACN"), this.ACNColor);
 
                 ImGui.NewLine();
-                DrawHelpers.DrawColorSelector("极限技 (Limit Break)", this.UKNColor);
+                DrawHelpers.DrawColorSelector(Tr("Limit Break"), this.UKNColor);
             }
 
             ImGui.EndChild();
